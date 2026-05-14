@@ -1,0 +1,211 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aplikasi PIP</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginPage" class="login">
+
+    <h2>LOGIN ADMIN</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">
+      Login
+    </button>
+
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="display:none;">
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <h2>PENENTUAN PENERIMA PIP</h2>
+
+        <button onclick="showPage('rekap')">
+          Rekap Data
+        </button>
+
+        <button onclick="showPage('siswa')">
+          Data Siswa
+        </button>
+
+        <button onclick="showPage('ortu')">
+          Data Orang Tua
+        </button>
+
+        <button onclick="logout()" class="logout">
+          Logout
+        </button>
+
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+
+        <h1>Sistem Penentuan PIP</h1>
+
+        <!-- REKAP -->
+        <div id="rekap" class="page active">
+
+          <h2>Rekap Data</h2>
+
+          <button onclick="exportPDF()">
+            Export PDF
+          </button>
+
+          <div class="table-container">
+
+            <table border="1" cellspacing="0">
+
+              <thead>
+
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa</th>
+                  <th>Tempat, Tanggal Lahir</th>
+                  <th>JK</th>
+                  <th>Nama Ayah</th>
+                  <th>Pekerjaan Ayah</th>
+                  <th>Gaji Ayah</th>
+                  <th>Nama Ibu</th>
+                  <th>Pekerjaan Ibu</th>
+                  <th>Gaji Ibu</th>
+                  <th>Jumlah Anak</th>
+                  <th>KK</th>
+                  <th>SKTM</th>
+                  <th>Status</th>
+                  <th>Perkapita</th>
+                  <th>Aksi</th>
+                </tr>
+
+              </thead>
+
+              <tbody id="tableData"></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+        <!-- DATA SISWA -->
+        <div id="siswa" class="page">
+
+          <h2>Data Siswa</h2>
+
+          <input type="text" id="nama" placeholder="Nama Siswa">
+
+          <input type="text" id="tempat" placeholder="Tempat Lahir">
+
+          <input type="date" id="tanggal">
+
+          <select id="jk">
+            <option>Laki-laki</option>
+            <option>Perempuan</option>
+          </select>
+
+          <button onclick="nextOrtu()">
+            Selanjutnya
+          </button>
+
+        </div>
+
+        <!-- DATA ORANG TUA -->
+        <div id="ortu" class="page">
+
+          <h2>Data Orang Tua</h2>
+
+          <input type="text" id="ayah" placeholder="Nama Ayah">
+
+          <select id="kerjaAyah">
+
+            <option>Buruh</option>
+            <option>Petani</option>
+            <option>Pedagang</option>
+            <option>Wiraswasta</option>
+            <option>Karyawan</option>
+            <option>Tidak bekerja</option>
+            <option>Lainnya</option>
+
+          </select>
+
+          <input
+            type="text"
+            id="gajiAyah"
+            placeholder="Gaji Ayah"
+            onkeyup="formatInputRupiah(this)"
+          >
+
+          <input type="text" id="ibu" placeholder="Nama Ibu">
+
+          <select id="kerjaIbu">
+
+            <option>Ibu rumah tangga</option>
+            <option>Buruh</option>
+            <option>Petani</option>
+            <option>Pedagang</option>
+            <option>Karyawan</option>
+            <option>Lainnya</option>
+
+          </select>
+
+          <input
+            type="text"
+            id="gajiIbu"
+            placeholder="Gaji Ibu"
+            onkeyup="formatInputRupiah(this)"
+          >
+
+          <input
+            type="number"
+            id="anak"
+            placeholder="Jumlah Anak"
+          >
+
+          <label>Upload KK</label>
+          <input type="file" id="KK">
+
+          <label>Upload SKTM</label>
+          <input type="file" id="sktm">
+
+          <button onclick="simpan()">
+            Simpan Data
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <div id="imageModal" class="modal">
+    <span class="closeModal" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
